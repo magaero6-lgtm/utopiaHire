@@ -1,0 +1,177 @@
+{
+    "software engineer": {
+        "default": [
+            {
+                "topic": "architecture",
+                "question": "Explain a distributed system you designed end-to-end and why you chose its core building blocks.",
+                "suggested_time_seconds": 150
+            },
+            {
+                "topic": "scalability",
+                "question": "Describe how you prepared an API for a 10x traffic spike. What bottlenecks did you remove?"
+            },
+            {
+                "topic": "delivery",
+                "question": "Walk me through delivering a critical feature on a tight deadline. How did you de-risk the launch?"
+            },
+            {
+                "topic": "quality",
+                "question": "How do you design automated tests to guard against regressions in a microservice environment?"
+            },
+            {
+                "topic": "incidents",
+                "question": "Tell me about a high-severity incident you owned. What root cause did you find and how did you prevent repeats?"
+            },
+            {
+                "topic": "mentorship",
+                "question": "Share an example of coaching a teammate through a difficult technical decision."
+            },
+            {
+                "topic": "data",
+                "question": "How have you instrumented a system to capture metrics that informed future engineering choices?"
+            },
+            {
+                "topic": "security",
+                "question": "Describe a time you identified a security gap and how you mitigated it without blocking delivery."
+            },
+            {
+                "topic": "inclusion",
+                "question": "What actions have you taken to ensure distributed teammates felt included during a project?"
+            },
+            {
+                "topic": "learning",
+                "question": "What new technical skill did you adopt recently and how did it change your approach to engineering?"
+            }
+        ],
+        "africa": [
+            {
+                "topic": "problem solving",
+                "question": "Describe shipping software with unreliable infrastructure and how you mitigated constraints."
+            },
+            {
+                "topic": "collaboration",
+                "question": "How do you coordinate product and design partners when requirements change daily?"
+            },
+            {
+                "topic": "delivery",
+                "question": "Talk about launching a feature for bandwidth-limited users. What trade-offs did you make?"
+            },
+            {
+                "topic": "incident response",
+                "question": "Share a production incident you owned end-to-end. How did you triage, communicate, and follow up?"
+            },
+            {
+                "topic": "results",
+                "question": "What measurable impact did your last major launch have on customer adoption or revenue?"
+            },
+            {
+                "topic": "localization",
+                "question": "How have you adapted an experience for local languages, payment flows, or cultural expectations?"
+            },
+            {
+                "topic": "growth",
+                "question": "Describe a growth experiment you implemented for an emerging market audience. What did you learn?"
+            },
+            {
+                "topic": "leadership",
+                "question": "Tell me about unblocking a teammate or partner team to keep a release on schedule."
+            },
+            {
+                "topic": "partnerships",
+                "question": "How have you collaborated with operations or policy teams to scale a launch regionally?"
+            },
+            {
+                "topic": "resilience",
+                "question": "Give an example of hardening a system against intermittent connectivity or power loss."
+            }
+        ],
+        "remote": [
+            {
+                "topic": "communication",
+                "question": "How do you keep fully remote teammates aligned on architectural decisions?"
+            },
+            {
+                "topic": "execution",
+                "question": "Describe running a project across many time zones. How did you manage hand-offs?"
+            },
+            {
+                "topic": "culture",
+                "question": "Share a practice you introduced that improved trust on a remote-first team."
+            },
+            {
+                "topic": "visibility",
+                "question": "How do you make your progress visible without overwhelming partners with updates?"
+            }
+        ]
+    },
+    "product manager": {
+        "default": [
+            {
+                "topic": "prioritization",
+                "question": "Walk me through how you prioritize features when data is limited."
+            },
+            {
+                "topic": "customer obsession",
+                "question": "Share a time when customer feedback forced you to rethink product direction."
+            },
+            {
+                "topic": "execution",
+                "question": "How do you coordinate design, engineering, and go-to-market when deadlines move weekly?"
+            },
+            {
+                "topic": "metrics",
+                "question": "Describe the north-star metric for your last product and how you influenced it."
+            },
+            {
+                "topic": "storytelling",
+                "question": "Tell me about a product narrative you crafted to align executives."
+            },
+            {
+                "topic": "launch",
+                "question": "How have you de-risked a launch when legal or compliance surfaced late requirements?"
+            }
+        ],
+        "mena": [
+            {
+                "topic": "market fit",
+                "question": "How would you validate a fintech product for underbanked customers in MENA?"
+            },
+            {
+                "topic": "roadmapping",
+                "question": "Describe aligning stakeholders around a roadmap when engineering capacity was constrained."
+            },
+            {
+                "topic": "growth",
+                "question": "Tell me about an experiment you ran to drive engagement in a price-sensitive region."
+            },
+            {
+                "topic": "localization",
+                "question": "How did you adapt onboarding flows for local payment norms or regulations?"
+            }
+        ]
+    },
+    "data scientist": {
+        "default": [
+            {
+                "topic": "problem framing",
+                "question": "Describe how you translated an ambiguous business question into a solvable data problem."
+            },
+            {
+                "topic": "modeling",
+                "question": "Walk me through the end-to-end lifecycle of a model you deployed and how you monitored drift."
+            },
+            {
+                "topic": "experiment design",
+                "question": "Share an experiment setup that produced a surprising result. What did you decide next?"
+            },
+            {
+                "topic": "communication",
+                "question": "How do you explain complex statistical trade-offs to non-technical stakeholders?"
+            },
+            {
+                "topic": "ethics",
+                "question": "Give an example of addressing bias or fairness concerns in your data pipeline."
+            }
+        ]
+    }
+}

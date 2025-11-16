@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment files - exclude all except examples
+.env
+.env.local
+.env.production
+.env.*.local
+*.env.backup
+!.env.development
+!.env.production.example
+
+# Database files
+utopiahire.db
+utopiahire_dev.db
+*.db
+
+alembic/versions/__pycache__/

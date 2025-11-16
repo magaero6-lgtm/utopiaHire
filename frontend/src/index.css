@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #2563eb;
+    --secondary: #7c3aed;
+    --accent: #0ea5e9;
+    --surface: rgba(255, 255, 255, 0.62);
+    --surface-dark: rgba(15, 23, 42, 0.75);
+  }
+
+  .dark {
+    --primary: #60a5fa;
+    --secondary: #c084fc;
+    --accent: #38bdf8;
+    --surface: rgba(15, 23, 42, 0.76);
+    --surface-dark: rgba(15, 23, 42, 0.86);
+  }
+}
+
+html {
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 font-sans transition-colors duration-500;
+  min-height: 100vh;
+  margin: 0;
+  overflow-y: auto;
+  background-image:
+    radial-gradient(circle at 5% 15%, rgba(37, 99, 235, 0.18), transparent 55%),
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(124, 58, 237, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 50% 65%,
+      rgba(14, 165, 233, 0.12),
+      transparent 65%
+    );
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+.dark body {
+  @apply bg-slate-950 text-slate-100;
+  background-image:
+    radial-gradient(
+      circle at 25% 25%,
+      rgba(96, 165, 250, 0.26) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 75% 75%,
+      rgba(167, 139, 250, 0.24) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(56, 189, 248, 0.2) 0%,
+      transparent 55%
+    );
+}
+
+@layer components {
+  .page-shell {
+    @apply relative space-y-10;
+  }
+
+  .page-shell::before {
+    content: '';
+    position: absolute;
+    inset: -8rem -10rem auto;
+    height: 22rem;
+    background: radial-gradient(
+      circle at top left,
+      rgba(37, 99, 235, 0.22),
+      transparent 65%
+    );
+    filter: blur(80px);
+    z-index: -2;
+  }
+
+  .page-shell::after {
+    content: '';
+    position: absolute;
+    inset: auto -6rem -6rem;
+    height: 18rem;
+    background: radial-gradient(
+      circle at bottom right,
+      rgba(124, 58, 237, 0.22),
+      transparent 60%
+    );
+    filter: blur(110px);
+    z-index: -2;
+  }
+
+  .page-header {
+    @apply relative overflow-hidden rounded-[2.25rem] border border-slate-200/80 bg-white px-10 py-12 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.25)] backdrop-blur-lg dark:border-slate-700/60 dark:bg-slate-900/85;
+  }
+
+  .page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(37, 99, 235, 0.2),
+      rgba(124, 58, 237, 0.18),
+      rgba(14, 165, 233, 0.22)
+    );
+    opacity: 0.5;
+    z-index: -1;
+  }
+
+  .page-header::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: calc(2.25rem - 2px);
+    z-index: -1;
+  }
+
+  .dark .page-header::after {
+    background: rgba(15, 23, 42, 0.88);
+  }
+
+  .glass-card {
+    position: relative;
+    @apply overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_20px_40px_-18px_rgba(15,23,42,0.25)] backdrop-blur-lg dark:border-slate-700/60 dark:bg-slate-900/85;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(37, 99, 235, 0.08),
+      rgba(124, 58, 237, 0.1)
+    );
+    opacity: 0.25;
+    z-index: -1;
+  }
+
+  .dark .glass-card::before {
+    opacity: 0.35;
+  }
+
+  .chip {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .stat-card {
+    @apply glass-card p-6;
+  }
+
+  .pill-button {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:opacity-90;
+    background-image: linear-gradient(120deg, #1d4ed8, #7c3aed);
+  }
+
+  .dark .pill-button {
+    background-image: linear-gradient(120deg, #60a5fa, #c084fc);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Custom scrollbar for interactive sections */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-800 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-blue-400 dark:bg-blue-600 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-blue-500 dark:bg-blue-500;
+}
+
+/* Firefox scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(96, 165, 250) rgb(241, 245, 249);
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: rgb(37, 99, 235) rgb(30, 41, 59);
+}

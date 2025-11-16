@@ -1,0 +1,20 @@
+{
+    "compilerOptions": {
+        "baseUrl": "./src",
+        "ignoreDeprecations": "6.0",
+        "paths": {
+            "@components/*": [
+                "components/*"
+            ],
+            "@pages/*": [
+                "pages/*"
+            ],
+            "@context/*": [
+                "context/*"
+            ],
+            "@utils/*": [
+                "utils/*"
+            ]
+        }
+    }
+}

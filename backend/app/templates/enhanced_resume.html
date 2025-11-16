@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enhanced Resume</title>
+  </head>
+  <body>
+    <div class="resume">
+      <header class="resume__header">
+        <div>
+          <h1 class="resume__title">
+            {{ document.full_name or "Enhanced Resume" }}
+          </h1>
+          {% if document.headline %}
+          <p class="resume__headline">{{ document.headline }}</p>
+          {% endif %}
+        </div>
+        <div class="resume__style-tag">{{ style_label }}</div>
+      </header>
+
+      {% if document.summary %}
+      <section class="resume__section resume__summary">
+        <h2 class="resume__section-title">Summary</h2>
+        <p>{{ document.summary }}</p>
+      </section>
+      {% endif %}
+
+      <div class="resume__columns">
+        <main class="resume__main">
+          {% if document.experience %}
+          <section class="resume__section">
+            <h2 class="resume__section-title">Experience</h2>
+            {% for entry in document.experience %}
+            <article class="timeline__item">
+              {% if entry.role %}
+              <p class="timeline__role">{{ entry.role }}</p>
+              {% endif %} {% set meta = [] %} {% if entry.company %} {% set _ =
+              meta.append(entry.company) %} {% endif %} {% if entry.location %}
+              {% set _ = meta.append(entry.location) %} {% endif %} {% if
+              entry.dates %} {% set _ = meta.append(entry.dates) %} {% endif %}
+              {% if meta %}
+              <p class="timeline__meta">{{ meta | join(' · ') }}</p>
+              {% endif %} {% if entry.bullets %}
+              <div class="resume__list">
+                {% for bullet in entry.bullets %}
+                <div class="resume__list-item">{{ bullet }}</div>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </section>
+          {% endif %} {% if document.projects %}
+          <section class="resume__section">
+            <h2 class="resume__section-title">Projects</h2>
+            {% for section in document.projects %}
+            <div>
+              {% if section.title %}
+              <p class="section__subtitle">{{ section.title }}</p>
+              {% endif %} {% if section.items %}
+              <div class="resume__list">
+                {% for item in section.items %}
+                <div class="resume__list-item">{{ item }}</div>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </section>
+          {% endif %} {% if document.extras %}
+          <section class="resume__section">
+            <h2 class="resume__section-title">Additional Highlights</h2>
+            {% for section in document.extras %}
+            <div>
+              {% if section.title %}
+              <p class="section__subtitle">{{ section.title }}</p>
+              {% endif %} {% if section.items %}
+              <div class="resume__list">
+                {% for item in section.items %}
+                <div class="resume__list-item">{{ item }}</div>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </section>
+          {% endif %}
+        </main>
+
+        <aside class="resume__aside">
+          {% if document.core_skills %}
+          <section class="resume__section">
+            <h2 class="resume__section-title">Core Skills</h2>
+            <div class="chip-list">
+              {% for skill in document.core_skills %}
+              <span class="chip">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </section>
+          {% endif %} {% if document.education %}
+          <section class="resume__section">
+            <h2 class="resume__section-title">Education</h2>
+            {% for section in document.education %}
+            <div>
+              {% if section.title %}
+              <p class="section__subtitle">{{ section.title }}</p>
+              {% endif %} {% if section.items %}
+              <div class="resume__list">
+                {% for item in section.items %}
+                <div class="resume__list-item">{{ item }}</div>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </section>
+          {% endif %}
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>

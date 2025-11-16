@@ -1,0 +1,3 @@
+{"id": "job:1", "text": "Senior Python Engineer in Berlin working on FastAPI and SQLAlchemy.", "meta": {"type": "job"}}
+{"id": "job:2", "text": "Frontend React developer with Tailwind experience and Vite tooling.", "meta": {"type": "job"}}
+{"id": "resume:1", "text": "Resume highlights: React, Tailwind, Node.js, strong UI/UX sense.", "meta": {"type": "resume"}}

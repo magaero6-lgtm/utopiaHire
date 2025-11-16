@@ -1,0 +1,8 @@
+ollama>=0.3.0
+numpy>=1.24
+pydantic>=2.0
+python-dotenv>=1.0
+# Optional for faster search or ML utilities
+scikit-learn>=1.3 ; platform_system != 'Windows' or platform_machine != 'ARM64'
+annoy>=1.17 ; extra == 'annoy'
+openai>=1.40 ; extra == 'openai'

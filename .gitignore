@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment files - exclude all except examples
+.env
+.env.local
+.env.production
+.env.*.local
+*.env.backup
+!.env.development
+!.env.production.example
+
+node_modules/
+frontend/node_modules/
+backend/utopiahire.db
+backend/utopiahire_dev.db
+.dist/
+dist/
+.vscode/
+
+# Uploads
+uploads/
+!uploads/.gitkeep
